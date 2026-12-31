@@ -1,6 +1,10 @@
 // MQ2AutoSize.cpp : Resize spawns by distance (client only)
 
+#ifdef HAILSTONE_BUILD
+#include "hailstone/MQCompat.h"
+#else
 #include <mq/Plugin.h>
+#endif
 #include <chrono>
 
 // Plugin Setup
@@ -1612,3 +1616,7 @@ static bool IsInRaid()
 {
 	return pRaid && pRaid->RaidMemberCount;
 }
+
+#ifdef HAILSTONE_BUILD
+#include "hailstone/Exports.h"
+#endif
